@@ -5,7 +5,7 @@ RUN go mod download && go mod verify
 COPY . .
 RUN go run ./cmd/site-data > /openapi-site.json
 
-FROM --platform=$BUILDPLATFORM node:26.13.0-bookworm-slim@sha256:bc0a2afd3b74ce12222fc8bab99271e66257f021078f5f4a5d687a77d280c1d9 AS frontend
+FROM --platform=$BUILDPLATFORM node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 AS frontend
 WORKDIR /src/frontend
 COPY frontend/package*.json ./
 RUN npm ci
